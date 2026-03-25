@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand Colors ───────────────────────────── */
+  --color-primary: #010101;
+  --color-secondary: #8c4f10;
+  --color-secondary-light: #a85e1a;
+
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f9f9f9;
+  --color-surface: #f3f2f0;
+  --color-surface-high: #e8e8e6;
+  --color-surface-highest: #e2e2e0;
+
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-surface: #010101;
+  --color-on-surface-variant: #4a4742;
+
+  /* ── Typography ─────────────────────────────── */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  /* Fluid Typography Scaling */
+  --text-display-hero: clamp(3.5rem, 12vw, 12rem);
+  --text-display-h1: clamp(3rem, 10vw, 9rem);
+  --text-display-h2: clamp(2.5rem, 8vw, 6.5rem);
+  --text-display-h3: clamp(1.75rem, 5vw, 3.5rem);
+
+  /* ── Letter Spacing ─────────────────────────── */
+  --tracking-display: -0.03em;
+  --tracking-body: 0.04em;
+  --tracking-label: 0.12em;
+
+  /* ── Spacing Scale ──────────────────────────── */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2.75rem;
+  --spacing-10: 3.5rem;
+  --spacing-12: 4rem;
+  --spacing-16: 5.5rem;
+  --spacing-20: 7rem;
+
+  /* ── Elevation (Ambient Shadows only) ───────── */
+  --shadow-ambient: 0 40px 40px -20px rgba(1, 1, 1, 0.04);
+  --shadow-none: none;
+
+  /* ── No Radius (Architectural rule) ────────── */
+  --radius-none: 0px;
+}
+
+/* ── Base Reset ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-on-surface);
+  letter-spacing: var(--tracking-body);
+  line-height: 1.7;
+}
+
+/* ── Typography Utilities ───────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.label-text {
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* ── Image Cover Utility ────────────────────────── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 2:3 Portrait Aspect Ratio ──────────────────── */
+.aspect-portrait {
+  aspect-ratio: 2 / 3;
+}
+
+/* ── Glassmorphism Navbar ───────────────────────── */
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: none !important;
+}
+
+/* ── Curtain Reveal Animation ───────────────────── */
+.curtain-reveal-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.curtain-reveal-img {
+  transform: scale(1.1);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.in-view .curtain-reveal-img {
+  transform: scale(1);
+}
+
+/* ── Primary Button ─────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.25rem;
+  background: radial-gradient(ellipse at 60% 40%, #1a1a1a 0%, #010101 70%);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: radial-gradient(ellipse at 60% 40%, #a85e1a 0%, #8c4f10 70%);
+}
+
+/* ── Tertiary Link Button ───────────────────────── */
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.btn-tertiary::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-secondary);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.btn-tertiary:hover::after {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+/* ── Minimalist Input ───────────────────────────── */
+.input-editorial {
+  width: 100%;
+  background: var(--color-surface-low);
+  border: none;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: var(--tracking-body);
+  color: var(--color-on-surface);
+  outline: none;
+  transition: background 0.4s ease, transform 0.2s ease;
+}
+
+.input-editorial::placeholder {
+  color: #b0ada8;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.input-editorial:focus {
+  background: var(--color-surface-high);
+}
+
+/* ── Curated Chip ───────────────────────────────── */
+.chip-curated {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0;
+}
+
+/* ── Section Spacing ────────────────────────────── */
+.section-gap {
+  padding-top: var(--spacing-20);
+  padding-bottom: var(--spacing-20);
+}
+
+.section-gap-md {
+  padding-top: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+}
+
+/* ── Page Margins ───────────────────────────────── */
+.page-margin {
+  padding-left: clamp(1.5rem, 5vw, 5rem);
+  padding-right: clamp(1.5rem, 5vw, 5rem);
+}
+
+/* ── Fade In Animation ──────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-highest);
+}
+::-webkit-scrollbar-thumb {
+  background: #c0bdb8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+/* ── Selection ──────────────────────────────────── */
+::selection {
+  background-color: var(--color-secondary);
+  color: white;
+}
